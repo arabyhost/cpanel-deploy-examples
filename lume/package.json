@@ -1,0 +1,12 @@
+{
+  "name": "lume-on-cpanel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "lume build -s",
+    "build": "lume build"
+  },
+  "dependencies": {
+    "@lumeland/lume": "latest"
+  }
+}

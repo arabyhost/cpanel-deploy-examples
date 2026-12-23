@@ -69,3 +69,51 @@ jobs:
           node-version: 24
       - run: npm install && npm run build
       - run: ../test/check.sh _site /about/
+
+  docsify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docsify
+    steps:
+      - uses: actions/checkout@v7
+      - run: ../test/check.sh docs /getting-started --app /no-such-page.md "the change is on the server"
+
+  slidev:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: slidev
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install && npm run build
+      - run: ../test/check.sh dist /2 --app /assets/no-such-file.js "Each slide has its own address"
+
+  lume:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lume
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install && npm run build
+      - run: ../test/check.sh _site /about/
+
+  vuepress:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vuepress
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install && npm run docs:build
+      - run: ../test/check.sh docs/.vuepress/dist /guide/getting-started.html 404

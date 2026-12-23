@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# With routerMode 'history' an address such as /getting-started is not a file: index.html answers it, and Docsify then
+# asks for getting-started.md. A Markdown file that does not exist has to stay a 404, or Docsify cannot show its own.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule !\.(md|js|css|png|jpe?g|gif|svg|webp|ico)$ /index.html [L]
+
+# The browser asks again for a page that changed.
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache"
+</IfModule>

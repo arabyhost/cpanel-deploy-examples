@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Docsify on cPanel</title>
+    <meta name="description" content="A Docsify site on cPanel hosting, with clean addresses.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@5/dist/themes/core.min.css">
+  </head>
+  <body class="loading">
+    <div id="app"></div>
+    <script>
+      window.$docsify = {
+        name: 'Docsify on cPanel',
+        routerMode: 'history',
+        loadSidebar: true,
+        relativePath: false,
+        alias: { '/.*/_sidebar.md': '/_sidebar.md' },
+        notFoundPage: true,
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/docsify@5"></script>
+  </body>
+</html>

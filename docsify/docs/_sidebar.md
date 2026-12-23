@@ -1,0 +1,3 @@
+- [Home](/)
+- [Getting started](/getting-started)
+- [Guide](/guide/)
