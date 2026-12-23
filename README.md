@@ -21,6 +21,6 @@ The files work on Apache and on LiteSpeed, which reads the same `.htaccess`. If 
 
 ## How they are tested
 
-On every push, and once a week with the newest releases, each site is built and served by Apache with `.htaccess` switched on. The test opens the home page, a page without `.html` in its address and an address that does not exist.
+On every push, and once a week with the newest releases, each site is built and served by Apache with `.htaccess` switched on. The test opens the home page, a page without `.html` in its address and an address that does not exist. The VitePress rules were tried on a LiteSpeed server with cPanel too.
 
 MIT licence. Made by [ArabyHost](https://arabyhost.com/en/), web hosting and domains for Egypt and the Arab world. Not a product of cPanel, L.L.C., VitePress, Jekyll or Eleventy.
