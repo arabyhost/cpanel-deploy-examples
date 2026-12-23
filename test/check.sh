@@ -36,33 +36,7 @@ test -f "$folder/.htaccess"
 expect 200 / 'cPanel'
 expect 200 "$page"
 if [ "${3:-}" != --app ]; then
-  if [ "${3:-}" != --app ]; then
-  if [ "${3:-}" != --app ]; then
   expect 404 /no-such-page "${3:-Page not found}"
-  exit
-fi
-
-expect 404 "$4"
-google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=20000 --dump-dom \
-  "http://localhost:8080$page" > "$RUNNER_TEMP/dom" 2> /dev/null
-if ! grep -q "$5" "$RUNNER_TEMP/dom"; then
-  echo "::error::Chrome opened $page and did not find \"$5\""
-  head -c 1500 "$RUNNER_TEMP/dom"
-  exit 1
-fi
-echo "Chrome found \"$5\" on $page"
-  exit
-fi
-
-expect 404 "$4"
-google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=20000 --dump-dom \
-  "http://localhost:8080$page" > "$RUNNER_TEMP/dom" 2> /dev/null
-if ! grep -q "$5" "$RUNNER_TEMP/dom"; then
-  echo "::error::Chrome opened $page and did not find \"$5\""
-  head -c 1500 "$RUNNER_TEMP/dom"
-  exit 1
-fi
-echo "Chrome found \"$5\" on $page"
   exit
 fi
 
