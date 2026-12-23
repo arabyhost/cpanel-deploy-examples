@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 24
       - run: npm install && npm run docs:build
-      - run: ../test/check.sh docs/.vitepress/dist /guide/getting-started
+      - run: ../test/check.sh docs/.vitepress/dist /guide/getting-started 404
       - name: The folder page and the caching
         run: |
           chmod -R a+rX docs/.vitepress/dist

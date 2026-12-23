@@ -1,4 +1,5 @@
 ---
+layout: page
 title: Jekyll on cPanel
 ---
 # Jekyll on cPanel

@@ -1,4 +1,5 @@
 ---
+layout: page.njk
 title: Eleventy on cPanel
 ---
 # Eleventy on cPanel

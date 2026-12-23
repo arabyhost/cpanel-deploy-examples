@@ -1,5 +1,6 @@
 #!/bin/bash
-# check.sh <built folder> <page without .html>: serves the folder with Apache, the way cPanel does, and asks for a few pages
+# check.sh <built folder> <page without .html> [words on the 404 page]: serves the folder with Apache, the way cPanel
+# does, and asks for a few pages
 set -euo pipefail
 folder=$(realpath "$1")
 page=$2
@@ -32,4 +33,4 @@ expect() { # expect <status> <path> [text on the page]
 test -f "$folder/.htaccess"
 expect 200 / 'cPanel'
 expect 200 "$page"
-expect 404 /no-such-page '<html'
+expect 404 /no-such-page "${3:-Page not found}"
