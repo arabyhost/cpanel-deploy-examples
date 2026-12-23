@@ -1,0 +1,14 @@
+ErrorDocument 404 /404.html
+
+# cleanUrls: /guide/getting-started is the file guide/getting-started.html
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# Files in assets/ have a hash in their names and never change. Pages are checked on every visit.
+<IfModule mod_headers.c>
+  SetEnvIf Request_URI "^/assets/" HASHED
+  Header set Cache-Control "public, max-age=31536000, immutable" env=HASHED
+  Header set Cache-Control "no-cache" env=!HASHED
+</IfModule>

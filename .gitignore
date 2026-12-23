@@ -1,0 +1,7 @@
+node_modules/
+dist/
+cache/
+_site/
+.jekyll-cache/
+vendor/
+.bundle/

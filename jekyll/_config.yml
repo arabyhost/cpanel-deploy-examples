@@ -1,0 +1,6 @@
+title: Jekyll on cPanel
+permalink: pretty
+
+# Jekyll leaves out files whose names start with a dot, unless they are listed here.
+include:
+  - .htaccess

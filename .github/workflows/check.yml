@@ -1,0 +1,71 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "20 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  vitepress:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vitepress
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install && npm run docs:build
+      - run: ../test/check.sh docs/.vitepress/dist /guide/getting-started
+      - name: The folder page and the caching
+        run: |
+          chmod -R a+rX docs/.vitepress/dist
+          docker run --rm -d --name site -p 8080:80 -v "$PWD/docs/.vitepress/dist:/usr/local/apache2/htdocs:ro" \
+            -v "$RUNNER_TEMP/httpd.conf:/usr/local/apache2/conf/httpd.conf:ro" httpd:2.4
+          sleep 2
+          curl -sfI http://localhost:8080/guide/ | grep -i "cache-control: no-cache"
+          asset=$(cd docs/.vitepress/dist && ls assets/*.js | head -1)
+          curl -sfI "http://localhost:8080/$asset" | grep -i "cache-control: public, max-age=31536000, immutable"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vitepress
+          path: vitepress/docs/.vitepress/dist
+          include-hidden-files: true
+
+  jekyll:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: jekyll
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/jekyll/Gemfile
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+          working-directory: jekyll
+      - run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+      - run: ../test/check.sh _site /about/
+
+  eleventy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: eleventy
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install && npm run build
+      - run: ../test/check.sh _site /about/
