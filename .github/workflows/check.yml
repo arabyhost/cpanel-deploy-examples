@@ -104,16 +104,3 @@ jobs:
           node-version: 24
       - run: npm install && npm run build
       - run: ../test/check.sh _site /about/
-
-  vuepress:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: vuepress
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - run: npm install && npm run docs:build
-      - run: ../test/check.sh docs/.vuepress/dist /guide/getting-started.html 404

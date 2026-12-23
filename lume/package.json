@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "serve": "lume build -s",
-    "build": "lume build"
+    "build": "lume build && cp .htaccess _site/"
   },
   "dependencies": {
     "@lumeland/lume": "latest"
