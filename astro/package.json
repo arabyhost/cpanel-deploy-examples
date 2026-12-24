@@ -1,0 +1,12 @@
+{
+  "name": "astro-on-cpanel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "astro": "^7.0.0"
+  }
+}

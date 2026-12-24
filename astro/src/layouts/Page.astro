@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import mark from '../assets/mark.svg';
+
+const { title } = Astro.props;
+const lang = Astro.currentLocale ?? 'en';
+const other = lang === 'ar' ? { lang: 'en', name: 'English' } : { lang: 'ar', name: 'العربية' };
+---
+
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header>
+      <Image src={mark} alt="" width={40} height={40} />
+      <a href={getRelativeLocaleUrl(other.lang, '/')} lang={other.lang}>{other.name}</a>
+    </header>
+    <main>
+      <h1>{title}</h1>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  /* start and end instead of left and right: one style sheet for both directions */
+  body { font-family: system-ui, sans-serif; line-height: 1.7; max-inline-size: 40rem; margin: 3rem auto; padding-inline: 1.25rem; }
+  header { display: flex; align-items: center; justify-content: space-between; }
+  h1 { border-inline-start: 4px solid #115d59; padding-inline-start: 0.75rem; }
+</style>

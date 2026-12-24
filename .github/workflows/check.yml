@@ -11,6 +11,30 @@ permissions:
   contents: read
 
 jobs:
+  astro:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: astro
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install && npm run build
+      - run: ../test/check.sh dist /about/
+      - name: The Arabic page, the redirect to the slash, and the caching
+        run: |
+          chmod -R a+rX dist
+          docker run --rm -d --name site -p 8080:80 -v "$PWD/dist:/usr/local/apache2/htdocs:ro" \
+            -v "$RUNNER_TEMP/httpd.conf:/usr/local/apache2/conf/httpd.conf:ro" httpd:2.4
+          sleep 2
+          curl -sf http://localhost:8080/ar/ | grep -q 'dir="rtl"'
+          curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://localhost:8080/about | grep -q '301 http://localhost:8080/about/$'
+          curl -sfI http://localhost:8080/ | grep -i "cache-control: no-cache"
+          asset=$(ls dist/_astro | head -1)
+          curl -sfI "http://localhost:8080/_astro/$asset" | grep -i "cache-control: public, max-age=31536000, immutable"
+
   vitepress:
     runs-on: ubuntu-latest
     defaults:

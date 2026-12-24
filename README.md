@@ -6,6 +6,7 @@ Small sites that build in GitHub Actions and go to `public_html` on every push. 
 
 | Site | Builds into | What its `.htaccess` does | Step by step |
 | --- | --- | --- | --- |
+| [Astro](astro) | `dist` | The 404 page, long caching for `_astro/`. In English and Arabic, right to left included | [Guide](https://arabyhost.com/en/hosting/astro/) |
 | [VitePress](vitepress) | `docs/.vitepress/dist` | Clean addresses, the 404 page, long caching for `assets/` | [Guide](https://arabyhost.com/en/guides/deploy-vitepress-cpanel/) |
 | [Jekyll](jekyll) | `_site` | The 404 page | [Guide](https://arabyhost.com/en/guides/deploy-jekyll-cpanel/) |
 | [Eleventy](eleventy) | `_site` | The 404 page | [Guide](https://arabyhost.com/en/guides/deploy-eleventy-cpanel/) |
@@ -24,6 +25,6 @@ The files work on Apache and on LiteSpeed, which reads the same `.htaccess`. If 
 
 ## How they are tested
 
-On every push, and once a week with the newest releases, each site is built and served by Apache with `.htaccess` switched on. The test opens the home page, a page without `.html` in its address and an address that does not exist. On the Docsify and Slidev sites Chrome opens an inner address as well, and the text of that page has to appear. The VitePress rules were tried on a LiteSpeed server with cPanel too.
+On every push, and once a week with the newest releases, each site is built and served by Apache with `.htaccess` switched on. The test opens the home page, a page without `.html` in its address and an address that does not exist. On the Docsify and Slidev sites Chrome opens an inner address as well, and the text of that page has to appear. The VitePress rules, which the Astro ones repeat without the rewriting, were tried on a LiteSpeed server with cPanel too.
 
 MIT licence. Made by [ArabyHost](https://arabyhost.com/en/), web hosting and domains for Egypt and the Arab world. Not a product of cPanel, L.L.C. or of the projects above.
