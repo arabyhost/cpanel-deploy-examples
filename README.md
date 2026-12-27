@@ -23,6 +23,10 @@ Small sites that build in GitHub Actions and go to `public_html` on every push. 
 
 The files work on Apache and on LiteSpeed, which reads the same `.htaccess`. If your `public_html` already has an `.htaccess` with rules you need, such as redirects made in cPanel, add them to the one in the repository first: a deploy replaces that file.
 
+## Photos that say too much
+
+[`photo-check`](photo-check) stops a deploy when a photo in the built site still carries the place it was taken, a serial number or what was cropped away, and cleans it without touching copyright, author or the AI mark.
+
 ## How they are tested
 
 On every push, and once a week with the newest releases, each site is built and served by Apache with `.htaccess` switched on. The test opens the home page, a page without `.html` in its address and an address that does not exist. On the Docsify and Slidev sites Chrome opens an inner address as well, and the text of that page has to appear. The VitePress rules, which the Astro ones repeat without the rewriting, were tried on a LiteSpeed server with cPanel too.
