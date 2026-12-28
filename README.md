@@ -23,6 +23,10 @@ Small sites that build in GitHub Actions and go to `public_html` on every push. 
 
 The files work on Apache and on LiteSpeed, which reads the same `.htaccess`. If your `public_html` already has an `.htaccess` with rules you need, such as redirects made in cPanel, add them to the one in the repository first: a deploy replaces that file.
 
+## Is the power on at the office?
+
+[`power-log`](power-log) is a small PHP page for the same hosting. A computer next to the UPS reports to it once a minute, and it shows whether the power is on and every cut of the last 30 days. [Step by step](https://arabyhost.com/en/guides/power-outage-log-nut/).
+
 ## Photos that say too much
 
 [`photo-check`](photo-check) stops a deploy when a photo in the built site still carries the place it was taken, a serial number or what was cropped away, and cleans it without touching copyright, author or the AI mark.

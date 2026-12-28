@@ -1,0 +1,21 @@
+name: Power Log
+
+on:
+  push:
+    branches: [main]
+    paths: ['power-log/**', '.github/workflows/power-log.yml']
+  pull_request:
+    paths: ['power-log/**', '.github/workflows/power-log.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends nut-client nut-server shellcheck
+      - run: shellcheck power-log/computer/nut-power-log
+      - run: sudo python3 power-log/tests/e2e.py
